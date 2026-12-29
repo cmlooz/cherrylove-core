@@ -1,0 +1,32 @@
+{
+  "name": "@cmlooz/cherrylove-core",
+  "version": "0.1.0",
+  "description": "Platform-agnostic shared TypeScript package for the CherryLove web and mobile apps.",
+  "type": "module",
+  "license": "UNLICENSED",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/cmlooz/cherrylove-core.git"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "types": "tsc -p src/tsconfig.json --noEmit && tsc -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.5",
+    "@vitest/coverage-v8": "5.1.2",
+    "eslint": "9.39.5",
+    "fast-check": "4.10.3",
+    "openapi-typescript": "7.13.0",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.72.2",
+    "vite": "8.3.8",
+    "vitest": "5.1.2"
+  }
+}
