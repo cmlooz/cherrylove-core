@@ -11,10 +11,50 @@
   "publishConfig": {
     "registry": "https://npm.pkg.github.com"
   },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./contract": {
+      "types": "./dist/contract/index.d.ts",
+      "default": "./dist/contract/index.js"
+    },
+    "./api-client": {
+      "types": "./dist/api-client/index.d.ts",
+      "default": "./dist/api-client/index.js"
+    },
+    "./validation": {
+      "types": "./dist/validation/index.d.ts",
+      "default": "./dist/validation/index.js"
+    },
+    "./sync": {
+      "types": "./dist/sync/index.d.ts",
+      "default": "./dist/sync/index.js"
+    },
+    "./sync/testing": {
+      "types": "./dist/sync/testing/index.d.ts",
+      "default": "./dist/sync/testing/index.js"
+    },
+    "./i18n": {
+      "types": "./dist/i18n/index.d.ts",
+      "default": "./dist/i18n/index.js"
+    },
+    "./tokens": {
+      "types": "./dist/tokens/index.d.ts",
+      "default": "./dist/tokens/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
   "engines": {
     "node": "24.x"
   },
   "scripts": {
+    "clean": "node scripts/clean.ts",
+    "build": "tsc -p src/tsconfig.json",
+    "prepack": "npm run clean && npm run build",
     "types": "tsc -p src/tsconfig.json --noEmit && tsc -p tsconfig.json",
     "test": "vitest run"
   },
