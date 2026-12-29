@@ -118,10 +118,37 @@ jobs:
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
         run: node scripts/check-commits.ts
 
+  matrix:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # The REQ catalogs live in the public docs repo.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: cmlooz/cherryLove-docs
+          path: cherryLove-docs
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - name: REQ-to-tests matrix (REQ-N-QA-06)
+        run: npm run req-matrix -- --docs cherryLove-docs
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: req-matrix
+          path: req-matrix.md
+          if-no-files-found: error
+
   ci:
     if: always()
     # One line: tests/pipeline.test.ts reads it as text.
-    needs: [lint, types, test, audit, build, commits]
+    needs: [lint, types, test, audit, build, commits, matrix]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:

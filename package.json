@@ -57,7 +57,8 @@
     "prepack": "npm run clean && npm run build",
     "lint": "eslint . --max-warnings=0",
     "types": "tsc -p src/tsconfig.json --noEmit && tsc -p tsconfig.json",
-    "test": "vitest run"
+    "test": "vitest run",
+    "req-matrix": "vitest list --no-static-parse --json=vitest-list.json && node scripts/req-matrix.ts --list vitest-list.json --output req-matrix.md --docs ../cherryLove-docs"
   },
   "devDependencies": {
     "@types/node": "24.19.5",
