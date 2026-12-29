@@ -55,6 +55,7 @@
     "clean": "node scripts/clean.ts",
     "build": "tsc -p src/tsconfig.json",
     "prepack": "npm run clean && npm run build",
+    "lint": "eslint . --max-warnings=0",
     "types": "tsc -p src/tsconfig.json --noEmit && tsc -p tsconfig.json",
     "test": "vitest run"
   },
