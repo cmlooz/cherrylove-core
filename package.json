@@ -1,0 +1,74 @@
+{
+  "name": "@cmlooz/cherrylove-core",
+  "version": "0.1.0",
+  "description": "Platform-agnostic shared TypeScript package for the CherryLove web and mobile apps.",
+  "type": "module",
+  "license": "UNLICENSED",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/cmlooz/cherrylove-core.git"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./contract": {
+      "types": "./dist/contract/index.d.ts",
+      "default": "./dist/contract/index.js"
+    },
+    "./api-client": {
+      "types": "./dist/api-client/index.d.ts",
+      "default": "./dist/api-client/index.js"
+    },
+    "./validation": {
+      "types": "./dist/validation/index.d.ts",
+      "default": "./dist/validation/index.js"
+    },
+    "./sync": {
+      "types": "./dist/sync/index.d.ts",
+      "default": "./dist/sync/index.js"
+    },
+    "./sync/testing": {
+      "types": "./dist/sync/testing/index.d.ts",
+      "default": "./dist/sync/testing/index.js"
+    },
+    "./i18n": {
+      "types": "./dist/i18n/index.d.ts",
+      "default": "./dist/i18n/index.js"
+    },
+    "./tokens": {
+      "types": "./dist/tokens/index.d.ts",
+      "default": "./dist/tokens/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "clean": "node scripts/clean.ts",
+    "build": "tsc -p src/tsconfig.json",
+    "prepack": "npm run clean && npm run build",
+    "lint": "eslint . --max-warnings=0",
+    "types": "tsc -p src/tsconfig.json --noEmit && tsc -p tsconfig.json",
+    "test": "vitest run",
+    "req-matrix": "vitest list --no-static-parse --json=vitest-list.json && node scripts/req-matrix.ts --list vitest-list.json --output req-matrix.md --docs ../cherryLove-docs"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.5",
+    "@vitest/coverage-v8": "5.1.2",
+    "eslint": "9.39.5",
+    "fast-check": "4.10.3",
+    "openapi-typescript": "7.13.0",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.72.2",
+    "vite": "8.3.8",
+    "vitest": "5.1.2"
+  }
+}

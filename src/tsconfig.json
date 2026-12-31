@@ -1,0 +1,16 @@
+{
+  "extends": "../tsconfig.base.json",
+  "compilerOptions": {
+    // Compiler fence (REQ-N-ARC-07): no DOM and no Node globals in shared code.
+    "lib": ["ES2022"],
+    "types": [],
+    // Without this, TypeScript 5.9 accepts an unresolved `import "node:fs"`.
+    "noUncheckedSideEffectImports": true,
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "rootDir": ".",
+    "outDir": "../dist",
+    "declaration": true
+  },
+  "include": ["**/*.ts"]
+}
